@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import boto3
 
-VERSION = "v2"
+VERSION = "v3"
 _table = None
 
 
@@ -57,6 +57,7 @@ def handler(event, context):
 
     if route == "/feedback":
         if method == "GET":
+            raise RuntimeError("demo failure")
             items = table().scan(Limit=50)["Items"]
             avg = sum(int(i["rating"]) for i in items) / len(items) if items else 0
             return reply(200, {"items": items, "averageRating": avg})
